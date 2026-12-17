@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0d0b;--bg2:#15130f;--card:#1a1713;--ink:#f2ebdf;--mut:#a89e8f;--line:#2f2a23;--gold:#d2a865;--gold2:#ecd3a0;
---D:#d4573f;--I:#e2b13c;--S:#5fa271;--C:#4f86c0}
+--D:#d4573f;--L:#e9715d;--I:#e2b13c;--S:#5fa271;--C:#4f86c0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-variation-settings:"opsz" 144;line-height:1.08;margin:0 0 .45em;letter-spacing:-.015em}
@@ -67,17 +67,33 @@ input[aria-invalid=true]{border-color:var(--D)}
 .prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:clamp(28px,5vw,48px)}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.qh{min-height:2.3em}
+.qh{min-height:2.3em;transition:color .3s}
+.phase{display:flex;gap:8px;margin-bottom:14px}
+.phase span{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--mut);transition:.3s}
+.phase span i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--line);color:var(--ink)}
+.quiz.pm .phase .a{border-color:var(--gold);color:var(--gold2);background:rgba(210,168,101,.12)}.quiz.pm .phase .a i{background:var(--gold);color:#0e0d0b}
+.quiz.pl .phase .a{color:var(--gold2)}.quiz.pl .phase .a i{background:var(--gold);color:#0e0d0b}
+.quiz.pl .phase .a i{font-size:0}.quiz.pl .phase .a i::after{content:"✓";font-size:12px}
+.quiz.pl .phase .b{border-color:var(--L);color:#fff;background:rgba(233,113,93,.16)}.quiz.pl .phase .b i{background:var(--L);color:#fff}
+.quiz.pl .qh{color:#ffd9cf}.quiz.pl .qh em{color:var(--L)}
+.quiz.pl .opt:not(.m){border-color:rgba(233,113,93,.45)}
+.quiz.pl .opt:not(.m):not(:disabled):hover{border-color:var(--L);background:linear-gradient(90deg,rgba(233,113,93,.16),var(--card))}
+.quiz.pl .hint{color:var(--L);font-weight:600}
+.blink{animation:blink .45s ease-in-out 4 alternate}
+@keyframes blink{from{opacity:1;transform:none}to{opacity:.25;transform:scale(.98)}}
+.shake{animation:nudge .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes nudge{30%{transform:translateX(-6px)}60%{transform:translateX(5px)}}
 .opts{display:grid;gap:12px;margin:22px 0 26px}
 .opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:64px;padding:12px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px Manrope,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,opacity .2s}
 .opt:hover{border-color:var(--gold);transform:translateX(4px)}
 .opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:.2s}
 .opt.m{border-color:var(--gold);background:linear-gradient(90deg,rgba(210,168,101,.18),var(--card))}
+.quiz.pl .opt.m{opacity:.55}
 .opt.m .dot{border-color:var(--gold);background:var(--gold)}
-.opt.l{border-color:#6a5f52;background:#14120f;color:var(--mut)}
-.opt.l .dot{border-color:#6a5f52;background:#6a5f52}
+.opt.l{border-color:var(--L)!important;background:linear-gradient(90deg,rgba(233,113,93,.2),var(--card))!important}
+.opt.l .dot{border-color:var(--L);background:var(--L)}
 .opt .tg{margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
-.opt.m .tg{background:var(--gold);color:#0e0d0b}.opt.l .tg{background:#2a2620;color:var(--mut)}
+.opt.m .tg{background:var(--gold);color:#0e0d0b}.opt.l .tg{background:var(--L);color:#fff}
 .opt:disabled{cursor:default;transform:none}
 .nav{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .hint{font-size:14px;color:var(--mut)}
@@ -143,10 +159,11 @@ input[aria-invalid=true]{border-color:var(--D)}
 
 <!-- 2. perguntas -->
 <section class="step" id="s-quiz">
-  <div class="quiz">
+  <div class="quiz pm" id="quiz">
     <div class="prog"><span id="pn">Grupo 1 de 24</span><span id="pp">0%</span></div>
     <div class="bar"><i id="pb" style="width:0"></i></div>
-    <h2 class="qh" id="qt">Qual palavra <em>mais</em> combina com você?</h2>
+    <div class="phase" aria-hidden="true"><span class="a"><i>1</i>Mais combina</span><span class="b"><i>2</i>Menos combina</span></div>
+    <h2 class="qh" id="qt" aria-live="polite">Qual palavra <em>mais</em> combina com você?</h2>
     <div class="opts" id="opts"></div>
     <div class="nav"><button class="btn o" id="prev" type="button">← Voltar</button><span class="hint" id="hint">Toque em uma opção</span></div>
   </div>
@@ -260,12 +277,14 @@ function render(){
  $('pn').textContent=`Grupo ${i+1} de ${G.length}`;
  const pct=Math.round(st.ans.filter(x=>x&&x.m&&x.l).length/G.length*100);
  $('pp').textContent=pct+'%';$('pb').style.width=pct+'%';
- const phase=a.m==null?'m':'l';
+ const phase=a.m==null?'m':'l',qz=$('quiz'),was=qz.classList.contains('pl');
+ qz.classList.toggle('pm',phase==='m');qz.classList.toggle('pl',phase==='l');
  $('qt').innerHTML=phase==='m'?'Qual palavra <em>mais</em> combina com você?':'E qual <em>menos</em> combina com você?';
- $('hint').textContent=phase==='m'?'Escolha a que mais combina':'Agora escolha a que menos combina';
+ $('hint').textContent=phase==='m'?'Passo 1 de 2: a que MAIS combina':'Passo 2 de 2: agora a que MENOS combina';
  $('opts').innerHTML=o.map(k=>{const f=F[k],cls=a.m===f?'m':a.l===f?'l':'',tg=a.m===f?'Mais':a.l===f?'Menos':'';
   return `<button type="button" class="opt ${cls}" data-f="${f}" ${a.m===f?'disabled':''}><span class="dot"></span>${G[i][k]}${tg?`<span class="tg">${tg}</span>`:''}</button>`}).join('');
  $('prev').disabled=i===0&&a.m==null;
+ if(phase==='l'&&!was){for(const el of [$('qt'),$('hint')]){el.classList.remove('blink');void el.offsetWidth;el.classList.add('blink')}$('opts').classList.remove('shake');void $('opts').offsetWidth;$('opts').classList.add('shake')}
  lock=false;
 }
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock||b.disabled)return;
