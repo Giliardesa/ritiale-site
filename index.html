@@ -11,11 +11,12 @@
 <link rel="canonical" href="https://www.ritialevisagista.com.br/">
 <meta property="og:url" content="https://www.ritialevisagista.com.br/">
 <meta property="og:image" content="https://www.ritialevisagista.com.br/img/hero.jpg">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="1100">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="1155">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#0e0d0b">
+<meta name="claude:search" content="Site de visagismo masculino com consultoria presencial e online, planos, depoimentos com antes e depois, teste de perfil comportamental DISC, curso e evento anual para barbeiros. Página escura em preto e dourado, com títulos em serifa elegante, vídeo no topo e revelações suaves ao rolar.">
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,17 +63,19 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 .hero p.lead{margin:22px 0 32px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
-.stage{position:relative;aspect-ratio:4/5;max-height:78svh;justify-self:center;width:100%;max-width:520px}
-#gl{position:absolute;inset:-12% -18%;width:136%;height:124%;z-index:0}
-.arch{position:absolute;inset:8% 14% 0;border-radius:999px 999px 28px 28px;overflow:hidden;z-index:1;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);outline:1px solid rgba(210,168,101,.35);outline-offset:8px}
-.arch img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tag{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.media{position:relative;justify-self:center;width:100%;max-width:520px;aspect-ratio:4/5;max-height:80svh}
+.frame{position:absolute;inset:0;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.9);outline:1px solid rgba(210,168,101,.35);outline-offset:10px;background:#1a1713}
+.frame video{width:100%;height:100%;object-fit:cover;display:block;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.07)}}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,13,11,.55))}
+.tag{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
 .tag b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:26px;color:var(--gold)}
-.t1{left:0;top:30%}.t2{right:0;bottom:16%}
+.t1{left:-6%;top:26%}.t2{right:-6%;bottom:14%;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-10px)}}
 .scroll-cue{position:absolute;left:50%;bottom:22px;width:22px;height:36px;border:1.5px solid var(--line);border-radius:99px;translate:-50% 0}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--gold);translate:-50% 0;animation:cue 1.8s infinite}
 @keyframes cue{to{transform:translateY(12px);opacity:0}}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr}.stage{max-width:420px}.scroll-cue{display:none}}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.media{max-width:420px}.t1{left:-2%}.t2{right:-2%}.scroll-cue{display:none}}
 
 /* sobre */
 .about .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
@@ -95,7 +98,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .bar div i{display:block;height:100%;width:0;background:#d1aa6c;border-radius:9px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
 .in .bar div i{width:var(--v)}
 .face{position:relative;border-radius:24px;overflow:hidden;background:#fff}
-.face img{width:100%}
+.face img{width:100%;height:auto}
 @media(max-width:860px){.vis .w{grid-template-columns:1fr}}
 
 /* consultoria steps */
@@ -114,6 +117,25 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .in .track i{width:100%}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
+.ana{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ana figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 14px 22px;transition:border-color .3s,transform .5s}
+.ana figure:hover{border-color:var(--gold);transform:translateY(-4px)}
+.ana .pic{background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:1}
+.ana .pic img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ana figure:hover .pic img{transform:scale(1.06)}
+.ana b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:20px;margin:16px 6px 4px;color:var(--gold2)}
+.ana span{display:block;margin:0 6px;color:var(--mut);font-size:15px}
+.anan{display:flex;gap:16px;align-items:center;margin:0 0 22px}
+.anan p{margin:0;color:var(--mut)}
+.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.ana{grid-template-columns:1fr}.ana figure{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:12px}.ana b{margin:0 0 4px}.ana span{margin:0}.steps3{grid-template-columns:1fr}}
+.pulse{position:relative;isolation:isolate}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--gold);z-index:-1;animation:ring 2s cubic-bezier(.2,.7,.2,1) infinite}
+.pulse::after{animation-delay:1s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.35,1.7);opacity:0}}
+.pulse{animation:beat 2s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.05)}}
+.hl{border:1px solid var(--gold)!important;background:linear-gradient(150deg,#2a2218,#15130f 70%)!important}
+.hl .k{margin:0 0 6px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .wide{background:var(--bg2);border-radius:22px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
 .wide img{width:150px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
@@ -142,11 +164,16 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 
 /* depoimentos */
 .dep{background:var(--bg2)}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:960px){.rail{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
 .rail::-webkit-scrollbar{display:none}
-.q{flex:0 0 min(560px,88%);scroll-snap-align:start;background:var(--card);border-radius:24px;padding:clamp(24px,3.5vw,38px);display:flex;flex-direction:column;gap:22px}
-.q blockquote{margin:0;font-size:17px;line-height:1.65;flex:1}
-.q blockquote::before{content:"“";display:block;font-family:Fraunces,serif;font-size:60px;line-height:.6;color:var(--gold);height:28px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;margin:0}
+.q .ba{position:relative;aspect-ratio:1;overflow:hidden}.q .ba img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.q:hover .ba img{transform:scale(1.04)}
+.q .ba span{position:absolute;bottom:12px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(14,13,11,.75);color:var(--ink);backdrop-filter:blur(6px)}.q .ba .a{left:12px}.q .ba .d{right:12px;background:var(--gold);color:#0e0d0b}
+.q .tx{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px}
+.q blockquote{margin:0;font-size:15.5px;line-height:1.65}
+.q blockquote::before{content:"“";display:block;font-family:Fraunces,serif;font-size:54px;line-height:.6;color:var(--gold);height:24px}
+.who b{font-family:Fraunces,serif;font-weight:500;font-size:19px}
 .who{display:flex;align-items:center;gap:14px}
 .who img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .who b{display:block}.who span{font-size:14px;color:var(--mut)}
@@ -208,9 +235,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <a class="btn o" href="#consultoria">Entenda como funciona</a>
     </div>
   </div>
-  <div class="stage r" style="--d:.15s" id="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="arch"><img src="img/hero.jpg" alt="Retrato de Ritiale Nonato" width="900" height="1100"></div>
+  <div class="media r" style="--d:.15s">
+    <div class="frame"><video autoplay muted loop playsinline preload="metadata" poster="img/hero.jpg" aria-label="Vídeo de apresentação de Ritiale Nonato"><source src="video/hero.mp4" type="video/mp4"></video></div>
     <div class="tag t1"><b>10+</b>anos de<br>experiência</div>
     <div class="tag t2"><b>1º</b>visagista do<br>Leste de Minas</div>
   </div>
@@ -254,19 +280,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <p class="lead r">Quatro etapas para criar uma imagem que vai ao encontro da sua personalidade e do que você quer transmitir.</p>
   </div>
   <div class="track r"><i></i></div>
-  <div class="steps">
-    <div class="step r tilt"><div class="n">1</div><h3>Análise de cabelo e barba</h3><p>Avaliamos o que eles transmitem hoje.</p>
-      <ul><li><b>Cabelo:</b> crescimento e nível de hidratação</li><li><b>Perfil:</b> densidade e calvície</li><li><b>Barba:</b> a comunicação que ela está transmitindo</li></ul></div>
+  <div class="anan r"><div class="n" style="flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-family:Fraunces,serif;font-style:italic;font-size:20px">1</div><div><h3 style="margin:0">Fazemos uma análise do seu cabelo e barba</h3><p>Essas análises são importantes para criar uma imagem que vai ao encontro da sua personalidade e da sua intenção de imagem.</p></div></div>
+  <div class="ana">
+    <figure class="r"><div class="pic"><img src="img/ana1.png" alt="Ilustração do crescimento do cabelo" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Crescimento do cabelo e nível de hidratação.</span></figcaption></figure>
+    <figure class="r" style="--d:.1s"><div class="pic"><img src="img/ana2.png" alt="Ilustração da densidade do cabelo vista de cima" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Perfil de cabelo, densidade e calvície.</span></figcaption></figure>
+    <figure class="r" style="--d:.2s"><div class="pic"><img src="img/ana3.png" alt="Ilustração das linhas da barba" loading="lazy" width="380" height="370"></div><figcaption><b>Barba</b><span>Avalio a sua barba e a comunicação que ela está transmitindo.</span></figcaption></figure>
+  </div>
+  <div class="steps steps3">
     <div class="step r tilt" style="--d:.1s"><div class="n">2</div><h3>Vamos alinhar sua imagem</h3><p>Uma reunião para entender seu momento de vida, desejo de imagem e personalidade. Depois, analisamos proporções, detalhes faciais e assimetrias para definir o que valorizar e o que equilibrar.</p></div>
     <div class="step r tilt" style="--d:.2s"><div class="n">3</div><h3>Dossiê de identidade visual</h3><p>Arquivo digital com recomendações personalizadas: estilo, penteado, linha da barba e finalizações, para a imagem profissional e pessoal, com referências visuais para consultar.</p></div>
     <div class="step r tilt" style="--d:.3s"><div class="n">4</div><h3>Momento prático</h3><p>Corte de cabelo e barba, testes de penteado e prova de imagem. Montamos também uma proposta de produtos de finalização e cosméticos para o seu cabelo e barba.</p></div>
   </div>
   <div class="split">
-    <div class="wide r"><img src="img/pratico.jpg" alt="Ritiale com tablet durante consultoria" loading="lazy" width="600" height="840">
-      <div><h3>Teste de perfil comportamental</h3><p>Para entender sua personalidade usamos uma ferramenta testada em Harvard para mapeamento de perfil, usada em contratações de grandes empresas.</p>
-      <a class="btn o" style="margin-top:16px" href="https://api.whatsapp.com/send?phone=5531987038199">Fazer meu teste <i>→</i></a></div></div>
-    <div class="wide r" style="--d:.1s;grid-template-columns:1fr"><div><h3>Resultado que dura</h3><p>Você sai sabendo o corte, o penteado e os produtos certos para o seu rosto, com suporte pelo WhatsApp para manter tudo alinhado no dia a dia.</p>
-      <a class="btn" style="margin-top:16px" href="#planos">Ver planos <i>→</i></a></div></div>
+    <div class="wide hl r" id="teste" style="grid-template-columns:1fr;padding:0;overflow:hidden;align-content:start"><img src="img/pratico.jpg" alt="Ritiale com tablet durante consultoria" loading="lazy" width="600" height="840" style="width:100%;height:auto;aspect-ratio:3/2;object-position:50% 22%;border-radius:0">
+      <div style="padding:22px clamp(22px,3vw,34px) 30px"><span class="k">Passo importante</span><h3>Teste de perfil comportamental</h3><p>Para entender sua personalidade usamos o teste DISC, ferramenta testada em Harvard para mapeamento de perfil e usada em contratações de grandes empresas. Leva cerca de 10 minutos.</p>
+      <a class="btn pulse" style="margin-top:18px" href="teste.html">Fazer meu teste <i>→</i></a></div></div>
+    <div class="wide r" style="--d:.1s;grid-template-columns:1fr;padding:0;overflow:hidden;align-content:start"><img src="img/optico.jpg" alt="Ritiale ajustando uma armação de óculos no rosto de um cliente" loading="lazy" width="1400" height="933" style="width:100%;height:auto;aspect-ratio:3/2;border-radius:0">
+      <div style="padding:22px clamp(22px,3vw,34px) 28px"><h3>Visagismo óptico</h3><p>No Pacote Podium, a consultoria inclui o visagismo óptico: a armação certa também faz parte da moldura do rosto.</p>
+      <a class="btn o" style="margin-top:16px" href="#planos">Ver planos <i>→</i></a></div></div>
   </div>
 </div></section>
 
@@ -292,7 +323,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 
 <section class="dep" id="depoimentos"><div class="w">
   <div class="head"><div><span class="k r">Depoimentos</span><h2 class="r" style="margin:0">Quem passou pela consultoria</h2></div>
-    <div class="ctl r"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próximo">→</button></div></div>
+  </div>
   <div class="rail r" id="rail"></div>
 </div></section>
 
@@ -305,7 +336,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <a class="btn r" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+sobre+o+curso+VISAR">Quero fazer o curso <i>→</i></a>
   </div>
   <article class="ev r" style="--d:.15s">
-    <img src="img/curso.jpg" alt="Ritiale no palco do Inflexão Barber" loading="lazy" width="700" height="1100">
+    <img src="img/evento-turma.jpg" alt="Ritiale no palco do Inflexão Barber com barbeiros participantes" loading="lazy" width="1500" height="827">
     <div class="evt">
       <span class="pill">Evento anual · 2ª edição em 2026</span>
       <h3>Inflexão <em>Barber</em></h3>
@@ -329,7 +360,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 
 <a class="wa" href="https://api.whatsapp.com/send?phone=5531987038199" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -342,12 +372,7 @@ const deps=[
  ['Giliarde Abreu','img/dep3.jpg','Minha experiência com o visagismo foi um grande divisor de águas. Confesso que, no começo, eu não acreditava muito naquilo que me falavam. Mas depois que passei pela consultoria e comecei a compreender o que de fato é, hoje faz total sentido o estilo de corte que uso. Tenho a clara percepção de que um corte assertivo, de acordo com o que quero transmitir com a minha imagem, faz total diferença. Além de manter o corte sempre alinhado ao propósito, agora também faço questão de manter o penteado no dia a dia!']
 ];
 const rail=document.getElementById('rail');
-rail.innerHTML=deps.map(([n,img,t])=>`<figure class="q" style="margin:0"><blockquote>${t}</blockquote><figcaption class="who"><img src="${img}" alt="" loading="lazy" width="56" height="56"><div><b>${n}</b><span>Cliente da consultoria</span></div></figcaption></figure>`).join('');
-const go=d=>{const c=rail.children[0];rail.scrollBy({left:d*(c.offsetWidth+18),behavior:reduce?'auto':'smooth'})};
-document.getElementById('prev').onclick=()=>go(-1);
-document.getElementById('next').onclick=()=>go(1);
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
-rail.tabIndex=0;
+rail.innerHTML=deps.map(([n,img,t],i)=>`<figure class="q r" style="--d:${i*.1}s"><div class="ba"><img src="${img}" alt="Antes e depois de ${n}" loading="lazy" width="900" height="900"><span class="a">Antes</span><span class="d">Depois</span></div><div class="tx"><blockquote>${t}</blockquote><figcaption class="who"><div><b>${n}</b><span>Cliente da consultoria</span></div></figcaption></div></figure>`).join('');
 
 // nav
 const nav=document.getElementById('nav');
@@ -371,51 +396,6 @@ if(fine&&!reduce)document.querySelectorAll('.tilt').forEach(c=>{
 
 const mono=document.querySelector('.mono');
 if(!reduce)addEventListener('scroll',()=>{const b=mono.parentElement.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)mono.style.transform=`translateY(${b.top*.15}px) rotate(${b.top*.01}deg)`},{passive:true});
-// parallax da foto
-const archImg=document.querySelector('.arch img');
-if(!reduce)addEventListener('scroll',()=>{if(scrollY<innerHeight)archImg.style.transform=`scale(1.08) translateY(${scrollY*.06}px)`},{passive:true});
-
-// 3D: esfera fluida com os três terços do rosto em anéis dourados
-const cv=document.getElementById('gl');
-if(window.THREE){
- const T=THREE,mobile=!fine||innerWidth<700;
- const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!mobile,powerPreference:'low-power'});
- r.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.5));
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,11);
- sc.add(new T.HemisphereLight(0xfff3e0,0x3a2f25,1.1));
- const d1=new T.DirectionalLight(0xffffff,1.1);d1.position.set(4,5,6);sc.add(d1);
- const d2=new T.DirectionalLight(0xd1aa6c,1.4);d2.position.set(-5,-2,-3);sc.add(d2);
- const grp=new T.Group();sc.add(grp);
- const seg=mobile?40:72,geo=new T.SphereGeometry(1.55,seg,seg),pos=geo.attributes.position,base=pos.array.slice();
- const blob=new T.Mesh(geo,new T.MeshStandardMaterial({color:0xd8c3a5,metalness:.55,roughness:.28}));
- blob.position.set(1.15,1.1,-1.6);grp.add(blob);
- const gold=new T.MeshStandardMaterial({color:0xd1aa6c,metalness:.9,roughness:.25});
- const rings=[[1.15,2.5],[0,2.75],[-1.15,2.5]].map(([y,rad],i)=>{const m=new T.Mesh(new T.TorusGeometry(rad,.018,12,160),gold);m.position.y=y;m.rotation.x=Math.PI/2-.18;grp.add(m);return m});
- const dots=new T.Group();grp.add(dots);
- const dg=new T.SphereGeometry(.06,16,16);
- rings.forEach((rg,i)=>{const s=new T.Mesh(dg,gold);s.userData={ring:rg,ph:i*2.1};dots.add(s)});
- const small=new T.Mesh(new T.IcosahedronGeometry(.42,4),new T.MeshStandardMaterial({color:0xeadcc4,metalness:.3,roughness:.3}));small.position.set(-1.7,-1.9,.4);grp.add(small);
- const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- const ro=new ResizeObserver(size);ro.observe(cv);size();
- let mx=0,my=0,tx=0,ty=0,run=true;
- addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
- const v=new T.Vector3();
- const n3=(x,y,z,t)=>Math.sin(x*1.7+t)*Math.cos(y*1.9+t*.8)*Math.sin(z*1.5+t*.6);
- const frame=ms=>{const t=ms*.0006;
-  for(let i=0;i<pos.count;i++){v.set(base[i*3],base[i*3+1],base[i*3+2]);const k=1+.11*n3(v.x,v.y,v.z,t);pos.setXYZ(i,v.x*k,v.y*k,v.z*k)}
-  pos.needsUpdate=true;geo.computeVertexNormals();
-  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-  grp.rotation.y=mx*.6+Math.sin(t*.7)*.08;grp.rotation.x=my*.35;
-  blob.rotation.y=t*.4;small.position.y=-1.9+Math.sin(t*2)*.12;small.rotation.y=t;
-  rings.forEach((m,i)=>{m.rotation.z=t*(i%2?-.3:.3)});
-  dots.children.forEach(s=>{const a=t*1.4+s.userData.ph,rg=s.userData.ring,R=rg.geometry.parameters.radius;v.set(Math.cos(a)*R,Math.sin(a)*R,0).applyEuler(rg.rotation);s.position.set(v.x,v.y+rg.position.y,v.z)});
-  r.render(sc,cam)};
- if(reduce){frame(0)}else{
-  const loop=ms=>{if(run)frame(ms);requestAnimationFrame(loop)};requestAnimationFrame(loop);
-  const vis=new IntersectionObserver(([e])=>run=e.isIntersecting);vis.observe(cv);
-  document.addEventListener('visibilitychange',()=>run=!document.hidden);
- }
-}
 }
 </script>
 </body>

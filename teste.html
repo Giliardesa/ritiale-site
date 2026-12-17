@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de perfil comportamental | Ritiale Nonato</title>
+<meta name="claude:search" content="Teste de perfil comportamental DISC com a marca de um visagista: cadastro com nome, telefone e e-mail, 24 grupos de palavras para escolher a que mais e a que menos combina com você, e resultado com o perfil dominante, gráfico dos quatro fatores e dicas de imagem. Visual escuro em preto e dourado.">
+<meta name="description" content="Descubra seu perfil comportamental com o teste DISC de Ritiale Nonato, visagista. O resultado ajuda a construir uma imagem que comunica quem você é.">
+<meta name="theme-color" content="#0e0d0b">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0d0b;--bg2:#15130f;--card:#1a1713;--ink:#f2ebdf;--mut:#a89e8f;--line:#2f2a23;--gold:#d2a865;--gold2:#ecd3a0;
+--D:#d4573f;--I:#e2b13c;--S:#5fa271;--C:#4f86c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;font-variation-settings:"opsz" 144;line-height:1.08;margin:0 0 .45em;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:22px;font-weight:500;font-variation-settings:"opsz" 30;letter-spacing:0}
+h1 em,h2 em{font-style:italic;color:var(--gold2)}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.w{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.k{color:var(--gold);font-weight:600;font-size:14px;margin-bottom:12px;display:block}
+.mut{color:var(--mut)}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+header img{height:42px;width:auto;display:block}
+header a.back{font-size:14px;color:var(--mut);text-decoration:none}header a.back:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;background:var(--gold);color:#0e0d0b;text-decoration:none;font:600 16px Manrope,sans-serif;border:0;cursor:pointer;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--gold2)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{padding:clamp(36px,6vw,80px) 0 80px}
+.step{display:none;animation:in .6s cubic-bezier(.2,.7,.2,1)}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,70px);align-items:start}
+.photo{border-radius:28px;overflow:hidden;aspect-ratio:4/5;outline:1px solid rgba(210,168,101,.35);outline-offset:8px;position:sticky;top:24px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 26px}
+.pal div{border-radius:16px;padding:14px 12px 12px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.pal div::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.pal b{display:block;font-family:Fraunces,serif;font-size:30px;font-weight:400;color:var(--c);line-height:1}
+.pal span{display:block;font-size:13px;font-weight:600;margin-top:6px}
+.pal small{display:block;font-size:12px;color:var(--mut);line-height:1.35;margin-top:2px}
+.how{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut)}
+.how li i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:italic 15px Fraunces,serif}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input[type=text],input[type=email],input[type=tel]{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:0 16px;transition:border-color .2s}
+input:focus{outline:none;border-color:var(--gold)}
+input[aria-invalid=true]{border-color:var(--D)}
+.err{color:#e98a76;font-size:13px;font-weight:500;min-height:0}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mut)}
+.ok input{width:20px;height:20px;accent-color:var(--gold);margin:2px 0 0;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fine{font-size:12px;color:var(--mut);margin:0}
+@media(max-width:860px){.intro{grid-template-columns:1fr}.photo{position:static;max-width:380px;aspect-ratio:1}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* quiz */
+.quiz{max-width:720px;margin:0 auto}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:clamp(28px,5vw,48px)}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.qh{min-height:2.3em}
+.opts{display:grid;gap:12px;margin:22px 0 26px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:64px;padding:12px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px Manrope,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,opacity .2s}
+.opt:hover{border-color:var(--gold);transform:translateX(4px)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:.2s}
+.opt.m{border-color:var(--gold);background:linear-gradient(90deg,rgba(210,168,101,.18),var(--card))}
+.opt.m .dot{border-color:var(--gold);background:var(--gold)}
+.opt.l{border-color:#6a5f52;background:#14120f;color:var(--mut)}
+.opt.l .dot{border-color:#6a5f52;background:#6a5f52}
+.opt .tg{margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.opt.m .tg{background:var(--gold);color:#0e0d0b}.opt.l .tg{background:#2a2620;color:var(--mut)}
+.opt:disabled{cursor:default;transform:none}
+.nav{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hint{font-size:14px;color:var(--mut)}
+
+/* resultado */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.hero{border-radius:28px;padding:clamp(26px,4vw,42px);background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 28%,#15130f),#15130f 65%);border:1px solid color-mix(in srgb,var(--pc) 60%,transparent);position:relative;overflow:hidden}
+.hero .big{font-family:Fraunces,serif;font-size:clamp(130px,18vw,200px);line-height:.8;color:var(--pc);position:absolute;right:18px;bottom:-14px;opacity:.16;font-style:italic;pointer-events:none}
+.hero h2{position:relative}
+.chart{display:grid;gap:14px;margin-top:8px}
+.row small{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.row small b{font-weight:600}
+.row div{height:12px;border-radius:9px;background:#24201b;overflow:hidden}
+.row div i{display:block;height:100%;width:0;border-radius:9px;background:var(--c);transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-top:16px}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.box li{padding-left:22px;position:relative;font-size:15px}
+.box li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c,var(--gold))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.img{border:1px solid var(--gold);background:linear-gradient(150deg,#2a2218,#15130f 70%)}
+.status{font-size:14px;color:var(--mut);margin-top:16px}
+@media(max-width:900px){.res{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html"><img src="img/logo.png" alt="Ritiale Nonato, consultoria visagista" width="440" height="215"></a><a class="back" href="index.html">← Voltar ao site</a></div></header>
+
+<main class="w">
+
+<!-- 1. apresentação + cadastro -->
+<section class="step on" id="s-intro">
+  <div class="intro">
+    <div class="photo"><img src="img/pratico.jpg" alt="Ritiale Nonato com um tablet" width="600" height="840"></div>
+    <div>
+      <span class="k">Teste de perfil comportamental</span>
+      <h1>Descubra o que a sua <em>personalidade</em> quer comunicar.</h1>
+      <p class="mut">Antes de definir corte, barba e estilo, eu preciso entender quem você é. Este teste usa a metodologia DISC, ferramenta testada em Harvard e usada em contratações de grandes empresas, para mapear como você age, decide e se relaciona.</p>
+      <div class="pal" aria-label="Os quatro perfis do DISC">
+        <div style="--c:var(--D)"><b>D</b><span>Dominância</span><small>Executor, foco em resultado</small></div>
+        <div style="--c:var(--I)"><b>I</b><span>Influência</span><small>Comunicador, carisma</small></div>
+        <div style="--c:var(--S)"><b>S</b><span>Estabilidade</span><small>Planejador, constância</small></div>
+        <div style="--c:var(--C)"><b>C</b><span>Conformidade</span><small>Analista, precisão</small></div>
+      </div>
+      <ul class="how">
+        <li><i>1</i><span>São 24 grupos com 4 palavras cada. Leva cerca de 10 minutos.</span></li>
+        <li><i>2</i><span>Em cada grupo, escolha a palavra que <b>mais</b> combina com você e depois a que <b>menos</b> combina.</span></li>
+        <li><i>3</i><span>Responda pensando em como você realmente é, não em como gostaria de ser. Não existe perfil certo ou errado.</span></li>
+      </ul>
+      <form id="f" novalidate>
+        <label>Nome completo<input type="text" id="nome" name="nome" autocomplete="name" required></label>
+        <label>Telefone (WhatsApp)<input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" required></label>
+        <label>E-mail<input type="email" id="email" name="email" autocomplete="email" required></label>
+        <div class="hp" aria-hidden="true"><label>Site<input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></label></div>
+        <label class="ok"><input type="checkbox" id="lgpd" required>Autorizo o uso dos meus dados para receber o resultado por e-mail e ser contatado por Ritiale Nonato.</label>
+        <div class="err" id="ferr" role="alert"></div>
+        <button class="btn" type="submit">Começar o teste <span aria-hidden="true">→</span></button>
+        <p class="fine">Seus dados são usados só para enviar o resultado e para contato sobre a consultoria.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 2. perguntas -->
+<section class="step" id="s-quiz">
+  <div class="quiz">
+    <div class="prog"><span id="pn">Grupo 1 de 24</span><span id="pp">0%</span></div>
+    <div class="bar"><i id="pb" style="width:0"></i></div>
+    <h2 class="qh" id="qt">Qual palavra <em>mais</em> combina com você?</h2>
+    <div class="opts" id="opts"></div>
+    <div class="nav"><button class="btn o" id="prev" type="button">← Voltar</button><span class="hint" id="hint">Toque em uma opção</span></div>
+  </div>
+</section>
+
+<!-- 3. resultado -->
+<section class="step" id="s-res">
+  <div class="res">
+    <div>
+      <div class="hero" id="rhero"><span class="big" id="rletter">D</span>
+        <span class="k" id="rhi">Seu resultado</span>
+        <h2 id="rtitle">Perfil</h2>
+        <p id="rdesc" class="mut"></p>
+      </div>
+      <div class="box">
+        <h3>Seus quatro fatores</h3>
+        <div class="chart" id="chart"></div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <div>
+      <div class="two">
+        <div class="box" id="bstr"><h3>Pontos fortes</h3><ul id="rstr"></ul></div>
+        <div class="box" id="batt"><h3>Pontos de atenção</h3><ul id="ratt"></ul></div>
+      </div>
+      <div class="box img"><span class="k">Na sua imagem</span><p id="rimg" style="margin:0"></p></div>
+      <div class="box">
+        <h3>Próximo passo</h3>
+        <p class="mut">Na consultoria, eu cruzo este resultado com a análise do seu rosto, cabelo e barba para montar uma imagem que comunica quem você é.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn" id="rwa" href="https://api.whatsapp.com/send?phone=5531987038199">Agendar minha consultoria →</a>
+          <a class="btn o" href="index.html#planos">Ver planos</a>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:16px">Este teste é uma ferramenta de autoconhecimento baseada na metodologia DISC e não substitui uma avaliação profissional.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const F=['D','I','S','C'];
+const NAMES={D:'Dominância',I:'Influência',S:'Estabilidade',C:'Conformidade'};
+const COLORS={D:'var(--D)',I:'var(--I)',S:'var(--S)',C:'var(--C)'};
+// 24 grupos: cada palavra na ordem D, I, S, C (a ordem de exibição é embaralhada abaixo)
+const G=[
+['Decidido','Comunicativo','Paciente','Cuidadoso'],
+['Direto','Entusiasmado','Calmo','Preciso'],
+['Competitivo','Sociável','Leal','Organizado'],
+['Ousado','Persuasivo','Gentil','Analítico'],
+['Determinado','Otimista','Estável','Detalhista'],
+['Exigente','Inspirador','Prestativo','Criterioso'],
+['Corajoso','Expressivo','Tranquilo','Disciplinado'],
+['Independente','Carismático','Compreensivo','Cauteloso'],
+['Assertivo','Animado','Previsível','Lógico'],
+['Firme','Espontâneo','Conciliador','Perfeccionista'],
+['Ambicioso','Divertido','Confiável','Metódico'],
+['Objetivo','Popular','Cooperativo','Reservado'],
+['Persistente','Falante','Sereno','Exato'],
+['Líder','Influente','Bom ouvinte','Sistemático'],
+['Rápido para decidir','Criativo','Constante','Prudente'],
+['Desafiador','Encantador','Harmonioso','Rigoroso'],
+['Autoconfiante','Extrovertido','Acolhedor','Racional'],
+['Enérgico','Envolvente','Moderado','Respeita regras'],
+['Prático','Simpático','Dedicado','Planejador'],
+['Focado em resultados','Motivador','Sensível às pessoas','Focado em qualidade'],
+['Vigoroso','Alegre','Equilibrado','Ponderado'],
+['Pioneiro','Contagiante','Atencioso','Questionador'],
+['Dominante','Brincalhão','Amável','Formal'],
+['Resoluto','Articulado','Sossegado','Minucioso']
+];
+const ORD=[[0,1,2,3],[2,0,3,1],[1,3,0,2],[3,2,1,0],[0,2,1,3],[3,0,2,1],[1,2,3,0],[2,3,0,1]];
+const P={
+D:{t:'Executor',d:'Você é movido por desafios e resultados. Gosta de decidir rápido, assumir o comando e ver as coisas acontecerem.',s:['Decisão rápida','Foco em resultado','Coragem para assumir riscos','Liderança natural'],a:['Pode soar impaciente ou autoritário','Tende a passar por cima de detalhes','Pode ouvir pouco as outras pessoas'],i:'Linhas firmes e bem definidas, barba com contorno marcado e cortes que transmitem autoridade e objetividade.'},
+I:{t:'Comunicador',d:'Você se conecta com facilidade, inspira as pessoas e leva energia para os ambientes por onde passa.',s:['Comunicação e carisma','Otimismo','Facilidade para persuadir','Criatividade'],a:['Pode se dispersar com facilidade','Tende a evitar rotina e detalhes','Pode assumir mais compromissos do que consegue cumprir'],i:'Mais movimento e textura no cabelo, com ousadia na medida certa para transmitir carisma e proximidade.'},
+S:{t:'Planejador',d:'Você valoriza harmonia, constância e relações de confiança. É a pessoa com quem todos sabem que podem contar.',s:['Paciência','Lealdade','Sabe ouvir','Consistência'],a:['Resistência a mudanças bruscas','Dificuldade para dizer não','Pode evitar conflitos necessários'],i:'Formas equilibradas e linhas suaves, que transmitem confiança, serenidade e acolhimento.'},
+C:{t:'Analista',d:'Você busca precisão, qualidade e lógica. Prefere fazer certo a fazer rápido.',s:['Organização','Pensamento analítico','Atenção aos detalhes','Alto padrão de qualidade'],a:['Perfeccionismo','Pode demorar para decidir','Pode parecer distante ou crítico'],i:'Acabamento impecável, simetria e elegância discreta, para transmitir competência e credibilidade.'}
+};
+let st={step:'intro',q:0,ans:[],form:{},sent:''};
+
+const show=n=>{document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',e.id==='s-'+n));st.step=n;scrollTo({top:0,behavior:'smooth'})};
+
+// telefone com máscara
+const tel=$('tel');
+tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11);let v=d;
+ if(d.length>2)v='('+d.slice(0,2)+') '+d.slice(2);
+ if(d.length>6)v='('+d.slice(0,2)+') '+d.slice(2,d.length>10?7:6)+'-'+d.slice(d.length>10?7:6);
+ tel.value=v});
+
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const nome=$('nome').value.trim().replace(/\s+/g,' '),fone=tel.value.replace(/\D/g,''),email=$('email').value.trim();
+ const bad=[];
+ const mark=(el,b)=>{el.setAttribute('aria-invalid',b?'true':'false');if(b)bad.push(el)};
+ mark($('nome'),nome.split(' ').length<2);
+ mark(tel,fone.length<10);
+ mark($('email'),!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+ if(bad.length){$('ferr').textContent='Preencha nome completo, telefone com DDD e um e-mail válido.';bad[0].focus();return}
+ if(!$('lgpd').checked){$('ferr').textContent='Marque a autorização para receber o resultado.';$('lgpd').focus();return}
+ $('ferr').textContent='';
+ st.form={nome,telefone:tel.value,email,site:$('site').value};
+ st.q=0;st.ans=[];show('quiz');render();
+});
+
+// perguntas
+let lock=false;
+function render(){
+ const i=st.q,a=st.ans[i]||{},o=ORD[i%ORD.length];
+ $('pn').textContent=`Grupo ${i+1} de ${G.length}`;
+ const pct=Math.round(st.ans.filter(x=>x&&x.m&&x.l).length/G.length*100);
+ $('pp').textContent=pct+'%';$('pb').style.width=pct+'%';
+ const phase=a.m==null?'m':'l';
+ $('qt').innerHTML=phase==='m'?'Qual palavra <em>mais</em> combina com você?':'E qual <em>menos</em> combina com você?';
+ $('hint').textContent=phase==='m'?'Escolha a que mais combina':'Agora escolha a que menos combina';
+ $('opts').innerHTML=o.map(k=>{const f=F[k],cls=a.m===f?'m':a.l===f?'l':'',tg=a.m===f?'Mais':a.l===f?'Menos':'';
+  return `<button type="button" class="opt ${cls}" data-f="${f}" ${a.m===f?'disabled':''}><span class="dot"></span>${G[i][k]}${tg?`<span class="tg">${tg}</span>`:''}</button>`}).join('');
+ $('prev').disabled=i===0&&a.m==null;
+ lock=false;
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock||b.disabled)return;
+ const f=b.dataset.f,i=st.q,a=st.ans[i]=st.ans[i]||{};
+ if(a.m==null||(a.m&&a.l)){a.m=f;a.l=null;render();return}
+ a.l=f;render();lock=true;
+ setTimeout(()=>{if(st.q<G.length-1){st.q++;render()}else finish()},420);
+});
+$('prev').addEventListener('click',()=>{const a=st.ans[st.q];
+ if(a&&a.m!=null){st.ans[st.q]={};render();return}
+ if(st.q>0){st.q--;st.ans[st.q]={};render()}});
+addEventListener('keydown',e=>{if(st.step!=='quiz')return;const n=+e.key;if(n>=1&&n<=4){const b=$('opts').children[n-1];b&&b.click()}});
+
+function score(){const r={D:0,I:0,S:0,C:0};st.ans.forEach(a=>{if(a.m)r[a.m]++;if(a.l)r[a.l]--});
+ const pct={};F.forEach(f=>pct[f]=Math.round((r[f]+G.length)/(2*G.length)*100));
+ const order=[...F].sort((x,y)=>r[y]-r[x]||pct[y]-pct[x]);return {r,pct,order}}
+
+function finish(){
+ const {pct,order}=score(),p=order[0],sec=order[1],pr=P[p];
+ const nome=st.form.nome.split(' ')[0];
+ $('rhero').style.setProperty('--pc',COLORS[p]);
+ $('rletter').textContent=p;
+ $('rhi').textContent=`${nome}, seu perfil predominante é`;
+ $('rtitle').innerHTML=`${NAMES[p]} <em>· ${pr.t}</em>`;
+ $('rdesc').textContent=pr.d+` Seu segundo fator mais forte é ${NAMES[sec]} (${P[sec].t.toLowerCase()}).`;
+ $('chart').innerHTML=F.map(f=>`<div class="row" style="--c:${COLORS[f]}"><small><b>${f} · ${NAMES[f]}</b><span>${pct[f]}%</span></small><div><i data-w="${pct[f]}"></i></div></div>`).join('');
+ $('rstr').innerHTML=pr.s.map(x=>`<li>${x}</li>`).join('');
+ $('ratt').innerHTML=pr.a.map(x=>`<li>${x}</li>`).join('');
+ $('bstr').style.setProperty('--c',COLORS[p]);$('batt').style.setProperty('--c','#6a5f52');
+ $('rimg').textContent=pr.i;
+ $('rwa').href='https://api.whatsapp.com/send?phone=5531987038199&text='+encodeURIComponent(`Olá, Ritiale! Fiz o teste de perfil comportamental e meu perfil é ${NAMES[p]} (${pr.t}). Quero agendar minha consultoria.`);
+ show('res');
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.row i').forEach(i=>i.style.width=i.dataset.w+'%'),200));
+ send(p,sec,pct);
+}
+
+function send(p,sec,pct){
+ if(st.sent){$('status').textContent=st.sent;return}
+ $('status').textContent='Enviando o resultado para o seu e-mail…';
+ fetch('enviar-resultado.php',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({...st.form,perfil:p,secundario:sec,pct})})
+ .then(r=>r.ok?r.json():Promise.reject())
+ .then(j=>{if(!j||!j.ok)throw 0;st.sent=`Pronto! Enviamos uma cópia do resultado para ${st.form.email}.`;$('status').textContent=st.sent})
+ .catch(()=>{$('status').textContent='Não conseguimos enviar o e-mail agora, mas o seu resultado está aqui na tela.'});
+}
+
+// mantém o progresso se a página recarregar
+const h=self.claude?.hot;
+h?.snapshot(()=>st);
+const boot=d=>{if(!d||!d.step||d.step==='intro')return;st=d;
+ if(st.form){$('nome').value=st.form.nome||'';tel.value=st.form.telefone||'';$('email').value=st.form.email||'';$('lgpd').checked=true}
+ if(st.step==='quiz'){show('quiz');render()}else if(st.step==='res')finish()};
+h?.ready?h.ready(boot):boot(h?.data);
+}
+</script>
+</body>
+</html>
