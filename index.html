@@ -110,7 +110,14 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .bar div i{display:block;height:100%;width:0;background:#d1aa6c;border-radius:9px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
 .in .bar div i{width:var(--v)}
 .face{position:relative;border-radius:24px;overflow:hidden;background:#fff}
-.face img{width:100%;height:auto}
+.face img{width:100%;height:auto;display:block}
+.terc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.terc .tl{stroke:#a3a3a3;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.3,1) calc(.3s + var(--i)*.35s)}
+.terc text{font-family:Manrope,sans-serif;font-weight:700;fill:#141414;opacity:0;transform:translateY(8px);transform-box:fill-box;transition:opacity .7s ease calc(.9s + var(--i)*.35s),transform .7s cubic-bezier(.2,.7,.2,1) calc(.9s + var(--i)*.35s)}
+.terc .tt{font-size:31px;letter-spacing:.5px}.terc .ts{font-size:19.5px;letter-spacing:.6px}
+.face.go .tl{stroke-dashoffset:0}.face.go text{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.terc .tl{stroke-dashoffset:0;transition:none}.terc text{opacity:1;transform:none;transition:none}}
+
 @media(max-width:860px){.vis .w{grid-template-columns:1fr}}
 
 /* consultoria steps */
@@ -301,7 +308,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <div class="bar"><small><span>Da comunicação não verbal, quanto se concentra no rosto</span><span>55%</span></small><div><i style="--v:55%"></i></div></div>
     </div>
   </div>
-  <div class="face r" style="--d:.15s"><img src="img/analise.jpg" alt="Análise dos terços do rosto: superior (intelecto), médio (emoção) e inferior (vontade)" loading="lazy" width="700" height="580"></div>
+  <div class="face r" style="--d:.15s"><img src="img/terco-foto.jpg" alt="Análise dos terços do rosto: superior (intelecto), médio (emoção) e inferior (expressão, intuição e vontade)" loading="lazy" width="700" height="580"><svg class="terc" viewBox="0 0 700 580" aria-hidden="true"><line class="tl" style="--i:0" x1="43" y1="125.5" x2="647" y2="125.5" pathLength="1"/><line class="tl" style="--i:1" x1="43" y1="201" x2="647" y2="201" pathLength="1"/><line class="tl" style="--i:2" x1="43" y1="310.5" x2="647" y2="310.5" pathLength="1"/><line class="tl" style="--i:3" x1="250" y1="386" x2="647" y2="386" pathLength="1"/><line class="tl" style="--i:4" x1="43" y1="443.5" x2="647" y2="443.5" pathLength="1"/><text class="tt" style="--i:0" x="44" y="162" text-anchor="start">TERÇO</text><text class="tt" style="--i:0" x="44" y="194" text-anchor="start">SUPERIOR</text><text class="tt" style="--i:1" x="44" y="250" text-anchor="start">TERÇO</text><text class="tt" style="--i:1" x="44" y="282" text-anchor="start">MÉDIO</text><text class="tt" style="--i:2" x="44" y="370" text-anchor="start">TERÇO</text><text class="tt" style="--i:2" x="44" y="402" text-anchor="start">INFERIOR</text><text class="ts" style="--i:0" x="647" y="174" text-anchor="end">INTELECTO</text><text class="ts" style="--i:1" x="647" y="264" text-anchor="end">EMOÇÃO</text><text class="ts" style="--i:2" x="647" y="342" text-anchor="end">EXPRESSÃO</text><text class="ts" style="--i:2" x="647" y="368" text-anchor="end">E INTUIÇÃO</text><text class="ts" style="--i:3" x="647" y="419" text-anchor="end">VONTADE</text></svg></div>
 </div></section>
 
 <section id="consultoria"><div class="w">
@@ -433,6 +440,9 @@ if(!reduce)addEventListener('scroll',()=>{const b=mono.parentElement.getBounding
 </script>
 <script>
 (()=>{const ps=document.querySelectorAll('.ana .pic');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target,i=[...ps].indexOf(p);setTimeout(()=>p.classList.add('go'),400+i*450);io.unobserve(p)}}),{threshold:.5});ps.forEach(p=>{io.observe(p);p.closest('figure').addEventListener('mouseenter',()=>{if(!p.classList.contains('go'))return;p.classList.remove('go');void p.offsetWidth;p.classList.add('go')})})})();
+</script>
+<script>
+(()=>{const f=document.querySelector('.face');if(!f)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>f.classList.add('go'),300);io.disconnect()}},{threshold:.45});io.observe(f);f.addEventListener('mouseenter',()=>{if(!f.classList.contains('go'))return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')})})();
 </script>
 </body>
 </html>
