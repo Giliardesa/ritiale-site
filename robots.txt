@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.ritialevisagista.com.br/sitemap.xml
