@@ -199,6 +199,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .x10{display:flex;align-items:baseline;gap:14px;margin:26px 0 30px}
 .x10 b{font-family:Fraunces,serif;font-weight:300;font-style:italic;font-size:clamp(64px,9vw,110px);line-height:.9;color:#d1aa6c}
 .x10 span{color:#b9b1a6;max-width:18ch}
+.alert{display:inline-flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:99px;background:linear-gradient(90deg,rgba(210,168,101,.22),rgba(210,168,101,.06));border:1px solid var(--gold);margin-bottom:26px;animation:glow 2.4s ease-in-out infinite}
+.alert .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0e0d0b;display:grid;place-items:center;font:700 24px Fraunces,serif;position:relative}
+.alert .ic::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ring 2s cubic-bezier(.2,.7,.2,1) infinite}
+.alert b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.1;color:var(--gold2)}
+.alert small{display:block;font-size:14px;color:#d9d1c6;margin-top:2px}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(210,168,101,.08),0 0 40px -6px rgba(210,168,101,.45)}}
 .pill{display:inline-block;border:1px solid #3a352f;border-radius:99px;padding:6px 14px;font-size:13px;color:#d9d1c6;margin-bottom:22px}
 .ev{position:relative;border-radius:26px;overflow:hidden;min-height:560px;display:flex;align-items:end;border:1px solid #3a3227}
 .ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
@@ -234,7 +240,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <nav id="nav"><div class="w">
   <a class="logo" href="#top"><img src="img/logo.png" alt="Ritiale Nonato, consultoria visagista" width="440" height="215"></a>
   <div class="links"><a href="#sobre">Sobre</a><a href="#visagismo">Visagismo</a><a href="#consultoria">Consultoria</a><a href="#planos">Planos</a><a href="#depoimentos">Depoimentos</a><a href="#curso">Para barbeiros</a></div>
-  <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199">Agendar</a>
+  <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Agendar</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="w">
@@ -243,7 +249,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <h1 class="r" style="--d:.1s">Seu rosto comunica <em>quem você é.</em></h1>
     <p class="lead r" style="--d:.2s">Mais do que um corte: uma consultoria que une estilo, identidade e excelência para que cabelo e barba emoldurem a sua melhor versão.</p>
     <div class="acts r" style="--d:.3s">
-      <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199">Agendar consultoria <i>→</i></a>
+      <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Agendar consultoria <i>→</i></a>
       <a class="btn o" href="#consultoria">Entenda como funciona</a>
     </div>
   </div>
@@ -254,7 +260,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <span class="cap"><b>O que é visagismo?</b>Assista e entenda em poucos minutos</span>
     </div>
   </div>
-  <a class="yt" href="https://www.youtube.com/watch?v=2JC-X4h3nYc">Assistir no YouTube ↗</a>
+  <a class="yt" href="https://www.youtube.com/watch?v=2JC-X4h3nYc" target="_blank" rel="noopener">Assistir no YouTube ↗</a>
 </div></header>
 
 <section class="about" id="sobre"><div class="w">
@@ -326,16 +332,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <div class="price">R$600<small>,00</small></div>
       <ul><li>Consultoria completa de 1h</li><li>Teste comportamental incluso</li><li>Análise facial detalhada</li><li>Dossiê digital (10 páginas)</li><li>60 dias de suporte no WhatsApp</li></ul>
       <p class="note">Procedimentos realizados durante o atendimento, como corte, barba e desondulação, são cobrados à parte.</p>
-      <a class="btn" href="https://api.whatsapp.com/send/?phone=5531999987291&text=Gostaria+de+saber+mais+sobre+o+pacote+Essencial%21">Quero o Essencial <i>→</i></a>
+      <a class="btn" href="https://api.whatsapp.com/send/?phone=5531999987291&text=Gostaria+de+saber+mais+sobre+o+pacote+Essencial%21" target="_blank" rel="noopener">Quero o Essencial <i>→</i></a>
     </article>
     <article class="plan pro r tilt" style="--d:.1s">
       <div class="top"><h3 style="margin:0">Pacote Podium</h3><span class="badge">Mais completo</span></div>
       <div class="price">Sob consulta</div>
       <ul><li>Consultoria de visagismo óptico</li><li>Consultoria de imagem e estilo completa (Issac Monteiro)</li><li>Teste de personalidade incluso</li><li>Análise facial completa</li><li>Construção de corte e barba no primeiro e segundo encontro</li><li>90 dias de suporte via WhatsApp</li><li>Dossiê completo (25+ páginas)</li></ul>
-      <a class="btn" href="https://api.whatsapp.com/send/?phone=5531999987291&text=Gostaria+de+saber+mais+sobre+o+pacote+Podium%21">Consultar valor <i>→</i></a>
+      <a class="btn" href="https://api.whatsapp.com/send/?phone=5531999987291&text=Gostaria+de+saber+mais+sobre+o+pacote+Podium%21" target="_blank" rel="noopener">Consultar valor <i>→</i></a>
     </article>
   </div>
-  <div class="online r"><p><b>Consultoria online.</b> Não mora perto? A consultoria também é feita a distância.</p><a class="btn o" href="https://api.whatsapp.com/send?phone=5531987038199">Saiba mais <i>→</i></a></div>
+  <div class="online r"><p><b>Consultoria online.</b> Não mora perto? A consultoria também é feita a distância.</p><a class="btn o" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Saiba mais <i>→</i></a></div>
 </div></section>
 
 <section class="dep" id="depoimentos"><div class="w">
@@ -346,11 +352,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 
 <section class="dark curso" id="curso"><div class="w">
   <div>
-    <span class="pill r">Atenção, barbeiro · Curso VISAR, 100% presencial</span>
+    <div class="alert r"><span class="ic" aria-hidden="true">!</span><div><b>Atenção, barbeiro!</b><small>Curso VISAR · 100% presencial</small></div></div>
     <h2 class="r">O método <em>VISAR</em> está transformando o mercado da barbearia.</h2>
     <p class="r">Criado por Ritiale Nonato, o método ensina a aplicar o visagismo de forma estratégica e a valorizar cada cliente, com a técnica que fez Ritiale multiplicar o próprio faturamento.</p>
     <div class="x10 r"><b data-n="10" data-s="x">0</b><span>foi quanto o faturamento de Ritiale cresceu com o método</span></div>
-    <a class="btn r" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+sobre+o+curso+VISAR">Quero fazer o curso <i>→</i></a>
+    <a class="btn r" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+sobre+o+curso+VISAR" target="_blank" rel="noopener">Quero fazer o curso <i>→</i></a>
   </div>
   <article class="ev r" style="--d:.15s">
     <img src="img/evento-turma.jpg" alt="Ritiale no palco do Inflexão Barber com barbeiros participantes" loading="lazy" width="1500" height="827">
@@ -359,8 +365,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <h3>Inflexão <em>Barber</em></h3>
       <p>Todo ano, Ritiale realiza o Inflexão Barber, o maior evento de barbeiros do Leste de Minas.</p>
       <div class="acts">
-        <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+da+pr%C3%B3xima+edi%C3%A7%C3%A3o+do+Inflex%C3%A3o+Barber">Quero ir na próxima edição <i>→</i></a>
-        <a class="btn o" href="https://www.instagram.com/inflexaobarber/">@inflexaobarber</a>
+        <a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+da+pr%C3%B3xima+edi%C3%A7%C3%A3o+do+Inflex%C3%A3o+Barber" target="_blank" rel="noopener">Quero ir na próxima edição <i>→</i></a>
+        <a class="btn o" href="https://www.instagram.com/inflexaobarber/" target="_blank" rel="noopener">@inflexaobarber</a>
       </div>
     </div>
   </article>
@@ -370,12 +376,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <span class="k r">Agora é hora de investir em você</span>
   <h2 class="r">Pronto para alinhar <em>sua imagem?</em></h2>
   <p class="lead r">Agende sua consultoria e descubra o corte e a barba que comunicam quem você é.</p>
-  <div class="acts r"><a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199">Agendar pelo WhatsApp <i>→</i></a><a class="btn o" href="https://www.instagram.com/ritialenonato/">@ritialenonato</a></div>
+  <div class="acts r"><a class="btn" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Agendar pelo WhatsApp <i>→</i></a><a class="btn o" href="https://www.instagram.com/ritialenonato/" target="_blank" rel="noopener">@ritialenonato</a></div>
 </div></section>
 
-<footer><div class="w"><img src="img/logo.png" alt="Ritiale Nonato, consultoria visagista" width="440" height="215" loading="lazy"><span>WhatsApp (31) 98703-8199 · <a href="https://www.instagram.com/ritialenonato/">Instagram @ritialenonato</a> · Atendimento na <a href="https://www.elegancebarbearia.com.br/">Elegance Barbearia ↗</a></span><span>© 2026 Ritiale Nonato</span></div></footer>
+<footer><div class="w"><img src="img/logo.png" alt="Ritiale Nonato, consultoria visagista" width="440" height="215" loading="lazy"><span>WhatsApp (31) 98703-8199 · <a href="https://www.instagram.com/ritialenonato/" target="_blank" rel="noopener">Instagram @ritialenonato</a> · Atendimento na <a href="https://www.elegancebarbearia.com.br/" target="_blank" rel="noopener">Elegance Barbearia ↗</a></span><span>© 2026 Ritiale Nonato</span></div></footer>
 
-<a class="wa" href="https://api.whatsapp.com/send?phone=5531987038199" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
+<a class="wa" href="https://api.whatsapp.com/send?phone=5531987038199" aria-label="Falar no WhatsApp" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
 
 <script>
 {
