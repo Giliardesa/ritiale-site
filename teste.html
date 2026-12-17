@@ -50,6 +50,20 @@ main{padding:clamp(36px,6vw,80px) 0 80px}
 .how{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
 .how li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mut)}
 .how li i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:italic 15px Fraunces,serif}
+.att{border:1.5px solid var(--gold);border-radius:22px;padding:20px 22px;margin:0 0 26px;background:linear-gradient(150deg,rgba(210,168,101,.16),rgba(210,168,101,.03) 70%);animation:attglow 2.6s ease-in-out infinite}
+@keyframes attglow{50%{box-shadow:0 0 0 5px rgba(210,168,101,.08),0 0 36px -8px rgba(210,168,101,.5)}}
+.att-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.att-i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0e0d0b;display:grid;place-items:center;font:700 20px Fraunces,serif;position:relative}
+.att-i::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ring2 2s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes ring2{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.att-h b{font-family:Fraunces,serif;font-weight:500;font-size:24px;color:var(--gold2)}
+.att p{margin:0 0 12px;font-size:15px}
+.att-s{display:grid;gap:10px;margin-bottom:12px}
+.att-s>div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-size:15px;background:var(--bg)}
+.att-s span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sm{border:1px solid var(--gold)}.sm span{background:var(--gold);color:#0e0d0b}.sm strong{color:var(--gold2)}
+.sl{border:1px solid var(--L)}.sl span{background:var(--L);color:#fff}.sl strong{color:var(--L)}
+.att-f{font-size:13px!important;color:var(--mut);margin:0!important}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 input[type=text],input[type=email],input[type=tel]{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:0 16px;transition:border-color .2s}
@@ -140,9 +154,17 @@ input[aria-invalid=true]{border-color:var(--D)}
       </div>
       <ul class="how">
         <li><i>1</i><span>São 24 grupos com 4 palavras cada. Leva cerca de 10 minutos.</span></li>
-        <li><i>2</i><span>Em cada grupo, escolha a palavra que <b>mais</b> combina com você e depois a que <b>menos</b> combina.</span></li>
-        <li><i>3</i><span>Responda pensando em como você realmente é, não em como gostaria de ser. Não existe perfil certo ou errado.</span></li>
+        <li><i>2</i><span>Responda pensando em como você realmente é, não em como gostaria de ser. Não existe perfil certo ou errado.</span></li>
       </ul>
+      <div class="att" role="note">
+        <div class="att-h"><span class="att-i" aria-hidden="true">!</span><b>Leia com atenção</b></div>
+        <p>Em <u>cada grupo</u> você vai responder <b>duas vezes</b>, na mesma tela:</p>
+        <div class="att-s">
+          <div class="sm"><span>1º</span><div>Escolha a palavra que <strong>MAIS</strong> combina com você</div></div>
+          <div class="sl"><span>2º</span><div>Logo em seguida, escolha a que <strong>MENOS</strong> combina</div></div>
+        </div>
+        <p class="att-f">A tela muda de cor quando for a vez do <strong>MENOS</strong>.</p>
+      </div>
       <form id="f" novalidate>
         <label>Nome completo<input type="text" id="nome" name="nome" autocomplete="name" required></label>
         <label>Telefone (WhatsApp)<input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" required></label>
