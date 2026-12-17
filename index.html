@@ -81,12 +81,13 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .yt{display:inline-block;margin-top:22px;font-size:14px;color:var(--mut)}.yt:hover{color:var(--gold)}
 .tag{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.3;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);animation:float 6s ease-in-out infinite}
 .tag b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:26px;color:var(--gold)}
-.t1{left:-3%;top:12%}.t2{right:-3%;bottom:16%;animation-delay:-3s}
+.pw{position:relative}
+.t1{left:-18px;top:14%}.t2{right:-18px;bottom:12%;animation-delay:-3s}
 @keyframes float{50%{transform:translateY(-10px)}}
 .scroll-cue{position:absolute;left:50%;bottom:22px;width:22px;height:36px;border:1.5px solid var(--line);border-radius:99px;translate:-50% 0}
 .scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:var(--gold);translate:-50% 0;animation:cue 1.8s infinite}
 @keyframes cue{to{transform:translateY(12px);opacity:0}}
-@media(max-width:860px){.tag{display:none}.vid{border-radius:20px;outline-offset:6px}.cap{display:none}.scroll-cue{display:none}}
+@media(max-width:860px){.t1{left:10px}.t2{right:10px}.vid{border-radius:20px;outline-offset:6px}.cap{display:none}.scroll-cue{display:none}}
 
 /* sobre */
 .about .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
@@ -96,7 +97,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .stats div{border-top:1px solid var(--line);padding-top:14px}
 .stats b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,3.6vw,46px);font-weight:400;color:var(--gold2);line-height:1}
 .stats span{font-size:14px;color:var(--mut)}
-@media(max-width:860px){.about .w{grid-template-columns:1fr}.ph{max-width:460px}}
+@media(max-width:860px){.about .w{grid-template-columns:1fr}.pw{max-width:460px}}
 
 /* visagismo (dark band) */
 .dark{background:var(--bg2);color:var(--on);border-block:1px solid var(--line)}
@@ -252,21 +253,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
       <button class="play" id="play" type="button" aria-label="Assistir ao vídeo: o que é visagismo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></button>
       <span class="cap"><b>O que é visagismo?</b>Assista e entenda em poucos minutos</span>
     </div>
-    <div class="tag t1"><b>10+</b>anos de<br>experiência</div>
-    <div class="tag t2"><b>1º</b>visagista do<br>Leste de Minas</div>
   </div>
   <a class="yt" href="https://www.youtube.com/watch?v=2JC-X4h3nYc">Assistir no YouTube ↗</a>
 </div></header>
 
 <section class="about" id="sobre"><div class="w">
-  <div class="ph r"><img src="img/retrato.jpg" alt="Ritiale Nonato sentado em poltrona de couro" loading="lazy" width="800" height="1100"></div>
+  <div class="pw r"><div class="ph"><img src="img/retrato.jpg" alt="Ritiale Nonato sentado em poltrona de couro" loading="lazy" width="800" height="1100"></div>
+    <div class="tag t1"><b>10+</b>anos de<br>experiência</div>
+    <div class="tag t2"><b>1º</b>visagista do<br>Leste de Minas</div></div>
   <div>
     <span class="k r">Sobre</span>
     <h2 class="r">Sou Ritiale Nonato, o primeiro visagista do Leste de Minas.</h2>
     <p class="r">Há mais de 10 anos ajudo homens a expressar a sua melhor versão. Sou formado no Método Ronan Mendes de Visagismo, uma abordagem exclusiva para atendimento masculino, desenvolvida a partir de estudos e pesquisas científicas e validada em mais de 4.000 clientes desde 2018.</p>
     <p class="r">Em 2015 inaugurei a Barbearia Elegance, referência em Ipatinga, e me especializei internacionalmente na academia MENSPIRE, em Londres. Já formei centenas de profissionais em cursos e workshops.</p>
     <div class="stats r">
-      <div><b data-n="10" data-s="+">0</b><span>anos de experiência</span></div>
+      <div><b>Londres</b><span>especialização na MENSPIRE</span></div>
       <div><b data-n="4000" data-s="+">0</b><span>clientes atendidos no método que aplico</span></div>
       <div><b data-n="2015">0</b><span>Barbearia Elegance</span></div>
     </div>
