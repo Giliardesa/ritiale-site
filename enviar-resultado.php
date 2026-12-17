@@ -3,7 +3,7 @@
 // Usa a função mail() da Hostinger, sem senha guardada no código.
 
 // ===== CONFIGURAÇÃO =====
-$EMAIL_RITIALE = 'PREENCHER@exemplo.com';            // e-mail que recebe cada resultado
+$EMAIL_RITIALE = 'giliardesa@gmail.com';            // e-mail que recebe cada resultado (provisório)
 $REMETENTE     = 'nao-responda@ritialevisagista.com.br'; // precisa ser um e-mail do domínio
 $NOME_REMET    = 'Ritiale Nonato';
 $WHATSAPP      = '5531987038199';
