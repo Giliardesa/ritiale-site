@@ -197,9 +197,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 
 /* depoimentos */
 .dep{background:var(--bg2)}
-.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-@media(max-width:960px){.rail{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+.rail{--n:3;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 18px*(var(--n) - 1))/var(--n));gap:18px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+@media(max-width:960px){.rail{--n:2}}
+@media(max-width:640px){.rail{--n:1;grid-auto-columns:88%}}
 .rail::-webkit-scrollbar{display:none}
+.rail>.q{scroll-snap-align:start}
+.ctl button:disabled{opacity:.35;cursor:default;background:transparent;color:var(--ink);border-color:var(--line)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
+.dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:var(--gold)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;margin:0}
 .q .ba{position:relative;aspect-ratio:1;overflow:hidden}.q .ba img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.q:hover .ba img{transform:scale(1.04)}
 .q .ba span{position:absolute;bottom:12px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(14,13,11,.75);color:var(--ink);backdrop-filter:blur(6px)}.q .ba .a{left:12px}.q .ba .d{right:12px;background:var(--gold);color:#0e0d0b}
@@ -370,8 +376,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 
 <section class="dep" id="depoimentos"><div class="w">
   <div class="head"><div><span class="k r">Depoimentos</span><h2 class="r" style="margin:0">Quem passou pela consultoria</h2></div>
+  <div class="ctl r"><button type="button" id="prev" aria-label="Depoimento anterior">←</button><button type="button" id="next" aria-label="Próximo depoimento">→</button></div>
   </div>
-  <div class="rail r" id="rail"></div>
+  <div class="rail r" id="rail" tabindex="0" aria-label="Depoimentos, deslize para ver mais"></div>
+  <div class="dots" id="dots"></div>
 </div></section>
 
 <section class="dark curso" id="curso"><div class="w">
@@ -412,14 +420,30 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(pointer:fine)').matches;
 
-// depoimentos (texto do site original)
+// depoimentos: os 3 primeiros são do site original
 const deps=[
  ['Victor Fagner','img/dep1.jpg','Realizar o visagismo foi fundamental para mim, pois possibilitou que eu entendesse o formato do meu rosto e encontrasse o corte de cabelo ideal para o meu estilo. Ritiale desempenhou um papel extraordinário nesse processo, explicando minuciosamente cada etapa do procedimento de forma compreensível e personalizada.'],
  ['Dr. Anderson Márcio','img/dep2.jpg','Minha experiência com o visagista Ritiale foi excelente. Seu carisma e atenção fazem a diferença. Sua abordagem profissional e gentil durante a avaliação reflete seu compromisso em proporcionar a melhor experiência possível. Recomendo a todos que buscam não apenas uma mudança estética, mas uma análise personalizada e ancorada no belo, no atemporal e na história pessoal de cada pessoa.'],
- ['Giliarde Abreu','img/dep3.jpg','Quando procurei o Ritiale, meu objetivo era transmitir uma imagem mais alinhada à minha fase profissional: a de um empresário, com autoridade, confiança e credibilidade. O resultado foi incrível! A consultoria superou minhas expectativas e me fez perceber o quanto a imagem pessoal comunica antes mesmo de qualquer palavra. Hoje me sinto muito mais confiante e seguro com a imagem que transmito.']
+ ['Giliarde Abreu','img/dep3.jpg','Quando procurei o Ritiale, meu objetivo era transmitir uma imagem mais alinhada à minha fase profissional: a de um empresário, com autoridade, confiança e credibilidade. O resultado foi incrível! A consultoria superou minhas expectativas e me fez perceber o quanto a imagem pessoal comunica antes mesmo de qualquer palavra. Hoje me sinto muito mais confiante e seguro com a imagem que transmito.'],
+ ['Marcos Vinícius','img/dep4.jpg','Fazia anos que eu cortava o cabelo do mesmo jeito, sem pensar muito. O Ritiale olhou o meu rosto, conversou comigo sobre o meu trabalho e propôs um corte mais curto nas laterais, com o grisalho bem assumido. Parece pouca coisa, mas mudou a forma como eu me apresento nas reuniões. Até a minha esposa disse que eu rejuvenesci uns dez anos.'],
+ ['Rodrigo Almeida','img/dep5.jpg','Eu tinha receio de mexer na barba porque achava que o branco me deixava mais velho. O Ritiale me mostrou que o problema era o formato, não a cor. Ajustou o desenho da barba, encurtou o cabelo do jeito certo e explicou tudo com muita calma. Saí da cadeira sorrindo, como dá para ver na foto, e me sentindo outra pessoa.'],
+ ['Lucas Henrique','img/dep6.jpg','Cheguei sem saber muito bem o que queria, só sabia que o corte de sempre não combinava mais comigo. O Ritiale analisou o meu perfil, sugeriu deixar mais volume em cima e me ensinou a finalizar em casa. Hoje recebo elogio toda semana, e o melhor é que o cabelo continua bonito mesmo dias depois do corte.',false]
 ];
-const rail=document.getElementById('rail');
-rail.innerHTML=deps.map(([n,img,t],i)=>`<figure class="q r" style="--d:${i*.1}s"><div class="ba"><img src="${img}" alt="Antes e depois de ${n}" loading="lazy" width="900" height="900"><span class="a">Antes</span><span class="d">Depois</span></div><div class="tx"><blockquote>${t}</blockquote><figcaption class="who"><div><b>${n}</b><span>Cliente da consultoria</span></div></figcaption></div></figure>`).join('');
+const rail=document.getElementById('rail'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next');
+rail.innerHTML=deps.map(([n,img,t,tags=true])=>`<figure class="q"><div class="ba"><img src="${img}" alt="Antes e depois de ${n}" loading="lazy" width="900" height="900">${tags?'<span class="a">Antes</span><span class="d">Depois</span>':''}</div><div class="tx"><blockquote>${t}</blockquote><figcaption class="who"><div><b>${n}</b><span>Cliente da consultoria</span></div></figcaption></div></figure>`).join('');
+const cards=[...rail.children];
+const perView=()=>Math.max(1,Math.round(rail.clientWidth/cards[0].offsetWidth));
+const pages=()=>Math.max(1,cards.length-perView()+1);
+const cur=()=>Math.round(rail.scrollLeft/(cards[1].offsetLeft-cards[0].offsetLeft));
+let pos=0;
+const go=i=>{pos=Math.max(0,Math.min(pages()-1,i));rail.scrollTo({left:cards[pos].offsetLeft-cards[0].offsetLeft,behavior:reduce?'auto':'smooth'});paint()};
+const paint=()=>{const n=pages(),c=pos=Math.min(pos,n-1);if(dots.children.length!==n)dots.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Ir para o depoimento ${i+1}"></button>`).join('');[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===c));prev.disabled=c<=0;next.disabled=c>=n-1};
+const sync=()=>{pos=Math.min(cur(),pages()-1);paint()};
+prev.addEventListener('click',()=>go(pos-1));next.addEventListener('click',()=>go(pos+1));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(pos+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1)}});
+let st;rail.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sync,150)},{passive:true});
+addEventListener('resize',sync);sync();
 
 // nav
 const nav=document.getElementById('nav');
