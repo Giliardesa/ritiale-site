@@ -234,8 +234,12 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 @keyframes glow{50%{box-shadow:0 0 0 6px rgba(210,168,101,.08),0 0 40px -6px rgba(210,168,101,.45)}}
 .pill{display:inline-block;border:1px solid #3a352f;border-radius:99px;padding:6px 14px;font-size:13px;color:#d9d1c6;margin-bottom:22px}
 .ev{position:relative;border-radius:26px;overflow:hidden;min-height:560px;display:flex;align-items:end;border:1px solid #3a3227}
-.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.ev:hover img{transform:scale(1.05)}
+.evs{position:absolute;inset:0;touch-action:pan-y}
+.ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 6s cubic-bezier(.2,.7,.2,1)}
+.ev img.on{opacity:1;transform:scale(1)}
+.evd{position:absolute;top:18px;right:18px;z-index:2;display:flex;gap:8px}
+.evd button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(241,237,230,.45);cursor:pointer;transition:width .4s,background .4s}
+.evd button.on{width:26px;background:var(--gold)}
 .ev::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,0) 25%,rgba(14,13,11,.92) 70%)}
 .evt{position:relative;z-index:1;padding:clamp(22px,3vw,34px)}
 .evt h3{font-size:clamp(34px,4vw,48px);font-weight:400;font-variation-settings:"opsz" 144;margin-bottom:.3em}
@@ -391,7 +395,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <a class="btn r" href="https://api.whatsapp.com/send?phone=5531987038199&text=Quero+saber+sobre+o+curso+VISAR" target="_blank" rel="noopener">Quero fazer o curso <i>→</i></a>
   </div>
   <article class="ev r" style="--d:.15s">
-    <img src="img/evento-turma.jpg" alt="Ritiale no palco do Inflexão Barber com barbeiros participantes" loading="lazy" width="1500" height="827">
+    <div class="evs" id="evs" aria-roledescription="carrossel" aria-label="Fotos do Inflexão Barber">
+      <img class="on" src="img/evento-turma.jpg" alt="Ritiale no palco do Inflexão Barber com barbeiros participantes" width="1500" height="827">
+      <img src="img/visar-palco-turma.jpg" alt="Ritiale ao microfone no palco com a turma de barbeiros" width="1500" height="1000" style="object-position:45% 50%">
+      <img src="img/visar-palestra.jpg" alt="Ritiale palestrando no palco do Inflexão Barber" width="1500" height="1000" style="object-position:60% 50%">
+      <img src="img/visar-comemora.jpg" alt="Ritiale comemorando no palco" width="844" height="1500" style="object-position:50% 20%">
+    </div>
+    <div class="evd" id="evd"></div>
     <div class="evt">
       <span class="pill">Evento anual · 2ª edição em 2026</span>
       <h3>Inflexão <em>Barber</em></h3>
@@ -458,6 +468,13 @@ const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'',fmt=v=>(n>=1000&&n!==2
  const t0=performance.now(),dur=1600;const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-(1-p)**3;el.textContent=fmt(Math.round(n*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
 // reveal
+{const ims=[...document.querySelectorAll('#evs img')],dw=document.getElementById('evd');let k=0,t;
+const show=i=>{k=(i+ims.length)%ims.length;ims.forEach((m,j)=>m.classList.toggle('on',j===k));dts.forEach((d,j)=>d.classList.toggle('on',j===k))};
+const loop=()=>{clearInterval(t);if(!reduce)t=setInterval(()=>show(k+1),4500)};
+const dts=ims.map((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>{show(i);loop()};dw.appendChild(b);return b});
+show(0);loop();
+const ev=document.getElementById('evs');let x0=null;ev.addEventListener('pointerdown',e=>x0=e.clientX);ev.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){show(k+(dx<0?1:-1));loop()}});
+ev.parentElement.addEventListener('mouseenter',()=>clearInterval(t));ev.parentElement.addEventListener('mouseleave',loop)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}),{threshold:.18});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
 
