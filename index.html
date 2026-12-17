@@ -171,10 +171,10 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 
 /* planos */
 .pl-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;margin-bottom:24px}
-.cad{position:relative;height:clamp(340px,40vw,500px);border-radius:26px;background:linear-gradient(180deg,#14110d 0%,#0c0a08 62%,#16120d 63%,#0a0907 100%);border:1px solid var(--line);overflow:hidden;isolation:isolate}.cad::before{content:"";position:absolute;inset:-10%;z-index:-1;filter:blur(14px);opacity:.9;background:radial-gradient(circle at 12% 22%,rgba(255,176,90,.55) 0 2.2%,transparent 3%),radial-gradient(circle at 22% 30%,rgba(255,200,120,.35) 0 1.6%,transparent 2.4%),radial-gradient(circle at 84% 18%,rgba(255,170,80,.5) 0 2.4%,transparent 3.2%),radial-gradient(circle at 74% 34%,rgba(255,196,120,.3) 0 1.8%,transparent 2.6%),radial-gradient(circle at 92% 40%,rgba(255,160,70,.35) 0 1.5%,transparent 2.3%),radial-gradient(circle at 6% 46%,rgba(255,180,100,.3) 0 1.6%,transparent 2.4%),linear-gradient(90deg,transparent 4%,rgba(255,170,80,.22) 5% 6%,transparent 7% 93%,rgba(255,170,80,.22) 94% 95%,transparent 96%),radial-gradient(ellipse 60% 30% at 50% 22%,rgba(255,214,160,.12),transparent 70%),radial-gradient(ellipse 45% 14% at 50% 82%,rgba(214,167,86,.18),transparent 70%)}.cad::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(0,0,0,.55))}
-.cad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1.2s}
-.cad.on canvas{opacity:1}.cad.drag canvas{cursor:grabbing}.cad.off{display:none}
-.cad .hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.75;pointer-events:none;transition:opacity .4s}
+.cad{position:relative;height:clamp(380px,40vw,520px);border-radius:26px;background:#070707;border:1px solid var(--line);overflow:hidden;isolation:isolate}.cad::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 42% 46% at 50% 48%,rgba(214,167,86,.16),transparent 70%)}.cad::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.45))}
+.cad video{position:absolute;top:3%;left:50%;translate:-50% 0;height:97%;width:auto;max-width:100%;aspect-ratio:3/4;object-fit:cover;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;mix-blend-mode:lighten;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 82%,transparent 99%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.cad.drag video{cursor:grabbing}
+.cad .hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.75;pointer-events:none;transition:opacity .4s}
 .cad.drag .hint{opacity:0}
 @media(max-width:860px){.pl-hero{grid-template-columns:1fr}}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;perspective:1400px}
@@ -354,7 +354,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <section id="planos" style="padding-top:0"><div class="w">
   <div class="pl-hero">
     <div><span class="k r">Planos</span><h2 class="r" style="margin:0 0 14px">Escolha o plano ideal para transformar sua imagem</h2><p class="r" style="color:var(--mut);margin:0;max-width:440px">Do primeiro diagnóstico ao corte construído na cadeira: cada plano é pensado para a imagem que você quer comunicar.</p></div>
-    <div class="cad r" id="cad" aria-label="Cadeira de barbeiro em 3D girando"><canvas></canvas><span class="hint">Arraste para girar</span></div>
+    <div class="cad r" id="cad" role="img" aria-label="Cadeira de barbeiro girando"><video src="img/cadeira.mp4" poster="img/cadeira.jpg" muted loop playsinline preload="none" disablepictureinpicture></video><span class="hint">Arraste para girar</span></div>
   </div>
   <div class="plans">
     <article class="plan r tilt">
@@ -480,9 +480,14 @@ if(!reduce)addEventListener('scroll',()=>{const b=mono.parentElement.getBounding
 <script>
 (()=>{const f=document.querySelector('.face');if(!f)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>f.classList.add('go'),300);io.disconnect()}},{threshold:.45});io.observe(f);f.addEventListener('mouseenter',()=>{if(!f.classList.contains('go'))return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')})})();
 </script>
-<script type="module">
-const cad=document.getElementById('cad');
-if(cad){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();import('./js/cadeira.js').then(m=>m.iniciarCadeira(cad)).catch(()=>cad.classList.add('off'))}},{rootMargin:'400px'});io.observe(cad)}
+<script>
+(()=>{const cad=document.getElementById('cad');if(!cad)return;const v=cad.querySelector('video');const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;let visivel=false,arrastando=false,x0=0,t0=0;
+const tocar=()=>{if(!calmo&&visivel&&!arrastando)v.play().catch(()=>{})};
+new IntersectionObserver(es=>{visivel=es[0].isIntersecting;if(visivel){if(v.preload==='none'){v.preload='auto';v.load()}tocar()}else v.pause()},{rootMargin:'200px'}).observe(cad);
+v.addEventListener('pointerdown',e=>{if(!v.duration)return;arrastando=true;x0=e.clientX;t0=v.currentTime;v.pause();cad.classList.add('drag');v.setPointerCapture(e.pointerId)});
+v.addEventListener('pointermove',e=>{if(!arrastando)return;const d=v.duration;let t=(t0-(e.clientX-x0)/cad.clientWidth*d*0.9)%d;if(t<0)t+=d;v.currentTime=t});
+const soltar=()=>{if(!arrastando)return;arrastando=false;cad.classList.remove('drag');tocar()};
+v.addEventListener('pointerup',soltar);v.addEventListener('pointercancel',soltar);})();
 </script>
 </body>
 </html>
