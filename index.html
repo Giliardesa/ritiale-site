@@ -137,6 +137,13 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 .ana figure:hover .pic img{transform:scale(1.06)}
 .ana b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:20px;margin:16px 6px 4px;color:var(--gold2)}
 .ana span{display:block;margin:0 6px;color:var(--mut);font-size:15px}
+.ana .pic{position:relative}
+.ana .pic .ln{position:absolute;inset:0;transition:clip-path 1.8s cubic-bezier(.65,0,.25,1),transform .8s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 0 0 transparent)}
+.fx-up .ln{clip-path:inset(100% 0 0 0)}.fx-down .ln{clip-path:inset(0 0 100% 0)}.fx-rad .ln{clip-path:circle(0% at 61% 69%)}
+.pic.go .ln{clip-path:inset(0 0 0 0)}.fx-rad.go .ln{clip-path:circle(110% at 61% 69%)}
+.pic.go .ln{animation:lnglow 1s 1.6s ease-out}
+@keyframes lnglow{50%{filter:drop-shadow(0 0 4px rgba(201,162,90,.9))}}
+@media(prefers-reduced-motion:reduce){.ana .pic .ln{clip-path:none!important;transition:none}}
 .anan{display:flex;gap:16px;align-items:center;margin:0 0 22px}
 .anan p{margin:0;color:var(--mut)}
 .steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -305,9 +312,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="track r"><i></i></div>
   <div class="anan r"><div class="n" style="flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-family:Fraunces,serif;font-style:italic;font-size:20px">1</div><div><h3 style="margin:0">Fazemos uma análise do seu cabelo e barba</h3><p>Essas análises são importantes para criar uma imagem que vai ao encontro da sua personalidade e da sua intenção de imagem.</p></div></div>
   <div class="ana">
-    <figure class="r"><div class="pic"><img src="img/ana1.png" alt="Ilustração do crescimento do cabelo" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Crescimento do cabelo e nível de hidratação.</span></figcaption></figure>
-    <figure class="r" style="--d:.1s"><div class="pic"><img src="img/ana2.png" alt="Ilustração da densidade do cabelo vista de cima" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Perfil de cabelo, densidade e calvície.</span></figcaption></figure>
-    <figure class="r" style="--d:.2s"><div class="pic"><img src="img/ana3.png" alt="Ilustração das linhas da barba" loading="lazy" width="380" height="370"></div><figcaption><b>Barba</b><span>Avalio a sua barba e a comunicação que ela está transmitindo.</span></figcaption></figure>
+    <figure class="r"><div class="pic fx-up"><img src="img/ana1-base.png" alt="Ilustração do crescimento do cabelo" loading="lazy" width="380" height="370"><img class="ln" src="img/ana1-linhas.png" alt="" aria-hidden="true" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Crescimento do cabelo e nível de hidratação.</span></figcaption></figure>
+    <figure class="r" style="--d:.1s"><div class="pic fx-rad"><img src="img/ana2-base.png" alt="Ilustração da densidade do cabelo vista de cima" loading="lazy" width="380" height="370"><img class="ln" src="img/ana2-linhas.png" alt="" aria-hidden="true" loading="lazy" width="380" height="370"></div><figcaption><b>Cabelo</b><span>Perfil de cabelo, densidade e calvície.</span></figcaption></figure>
+    <figure class="r" style="--d:.2s"><div class="pic fx-down"><img src="img/ana3-base.png" alt="Ilustração das linhas da barba" loading="lazy" width="380" height="370"><img class="ln" src="img/ana3-linhas.png" alt="" aria-hidden="true" loading="lazy" width="380" height="370"></div><figcaption><b>Barba</b><span>Avalio a sua barba e a comunicação que ela está transmitindo.</span></figcaption></figure>
   </div>
   <div class="steps steps3">
     <div class="step r tilt" style="--d:.1s"><div class="n">2</div><h3>Vamos alinhar sua imagem</h3><p>Uma reunião para entender seu momento de vida, desejo de imagem e personalidade. Depois, analisamos proporções, detalhes faciais e assimetrias para definir o que valorizar e o que equilibrar.</p></div>
@@ -423,6 +430,9 @@ document.getElementById('play').addEventListener('click',()=>{vid.classList.add(
 const mono=document.querySelector('.mono');
 if(!reduce)addEventListener('scroll',()=>{const b=mono.parentElement.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)mono.style.transform=`translateY(${b.top*.15}px) rotate(${b.top*.01}deg)`},{passive:true});
 }
+</script>
+<script>
+(()=>{const ps=document.querySelectorAll('.ana .pic');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target,i=[...ps].indexOf(p);setTimeout(()=>p.classList.add('go'),400+i*450);io.unobserve(p)}}),{threshold:.5});ps.forEach(p=>{io.observe(p);p.closest('figure').addEventListener('mouseenter',()=>{if(!p.classList.contains('go'))return;p.classList.remove('go');void p.offsetWidth;p.classList.add('go')})})})();
 </script>
 </body>
 </html>
