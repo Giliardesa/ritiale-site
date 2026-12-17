@@ -170,6 +170,13 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media(max-width:480px){.wide{grid-template-columns:1fr}}
 
 /* planos */
+.pl-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;margin-bottom:24px}
+.cad{position:relative;height:clamp(320px,38vw,480px);border-radius:26px;background:radial-gradient(ellipse at 50% 92%,rgba(214,167,86,.16),transparent 55%),radial-gradient(ellipse at 50% 40%,#1d1913,#0d0c0a 70%);border:1px solid var(--line);overflow:hidden}
+.cad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1.2s}
+.cad.on canvas{opacity:1}.cad.drag canvas{cursor:grabbing}.cad.off{display:none}
+.cad .hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.75;pointer-events:none;transition:opacity .4s}
+.cad.drag .hint{opacity:0}
+@media(max-width:860px){.pl-hero{grid-template-columns:1fr}}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;perspective:1400px}
 .plan{border-radius:26px;padding:clamp(26px,4vw,44px);background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;display:flex;flex-direction:column}
 .plan:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
@@ -339,7 +346,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 </div></section>
 
 <section id="planos" style="padding-top:0"><div class="w">
-  <div class="head"><div><span class="k r">Planos</span><h2 class="r" style="margin:0">Escolha o plano ideal para transformar sua imagem</h2></div></div>
+  <div class="pl-hero">
+    <div><span class="k r">Planos</span><h2 class="r" style="margin:0 0 14px">Escolha o plano ideal para transformar sua imagem</h2><p class="r" style="color:var(--mut);margin:0;max-width:440px">Do primeiro diagnóstico ao corte construído na cadeira: cada plano é pensado para a imagem que você quer comunicar.</p></div>
+    <div class="cad r" id="cad" aria-label="Cadeira de barbeiro em 3D girando"><canvas></canvas><span class="hint">Arraste para girar</span></div>
+  </div>
   <div class="plans">
     <article class="plan r tilt">
       <div class="top"><h3 style="margin:0">Pacote Essencial</h3></div>
@@ -443,6 +453,10 @@ if(!reduce)addEventListener('scroll',()=>{const b=mono.parentElement.getBounding
 </script>
 <script>
 (()=>{const f=document.querySelector('.face');if(!f)return;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>f.classList.add('go'),300);io.disconnect()}},{threshold:.45});io.observe(f);f.addEventListener('mouseenter',()=>{if(!f.classList.contains('go'))return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')})})();
+</script>
+<script type="module">
+const cad=document.getElementById('cad');
+if(cad){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();import('./js/cadeira.js').then(m=>m.iniciarCadeira(cad)).catch(()=>cad.classList.add('off'))}},{rootMargin:'400px'});io.observe(cad)}
 </script>
 </body>
 </html>
