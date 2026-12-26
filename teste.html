@@ -128,6 +128,9 @@ input[aria-invalid=true]{border-color:var(--D)}
 .box li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--c,var(--gold))}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .img{border:1px solid var(--gold);background:linear-gradient(150deg,#2a2218,#15130f 70%)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#pdfmsg:not(:empty){margin-top:14px}
+@media(max-width:480px){.acts .btn{width:100%}}
 .status{font-size:14px;color:var(--mut);margin-top:16px}
 @media(max-width:900px){.res{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -212,11 +215,20 @@ input[aria-invalid=true]{border-color:var(--D)}
         <div class="box" id="batt"><h3>Pontos de atenção</h3><ul id="ratt"></ul></div>
       </div>
       <div class="box img"><span class="k">Na sua imagem</span><p id="rimg" style="margin:0"></p></div>
+      <div class="box" id="guarde">
+        <h3>Guarde e envie seu resultado</h3>
+        <p class="mut">Mande seu resultado para o Ritiale pelo WhatsApp. A mensagem já vai pronta, é só tocar em enviar.</p>
+        <div class="acts">
+          <a class="btn" id="rsend" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Enviar para o Ritiale</a>
+          <button class="btn o" id="rpdf" type="button">Baixar em PDF</button>
+        </div>
+        <p class="fine" id="pdfmsg" role="status"></p>
+      </div>
       <div class="box">
         <h3>Próximo passo</h3>
         <p class="mut">Na consultoria, eu cruzo este resultado com a análise do seu rosto, cabelo e barba para montar uma imagem que comunica quem você é.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn" id="rwa" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Agendar minha consultoria →</a>
+        <div class="acts">
+          <a class="btn o" id="rwa" href="https://api.whatsapp.com/send?phone=5531987038199" target="_blank" rel="noopener">Agendar minha consultoria →</a>
           <a class="btn o" href="index.html#planos">Ver planos</a>
         </div>
       </div>
@@ -227,6 +239,7 @@ input[aria-invalid=true]{border-color:var(--D)}
 
 </main>
 
+<script src="js/disc-pdf.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -338,10 +351,25 @@ function finish(){
  $('bstr').style.setProperty('--c',COLORS[p]);$('batt').style.setProperty('--c','#6a5f52');
  $('rimg').textContent=pr.i;
  $('rwa').href='https://api.whatsapp.com/send?phone=5531987038199&text='+encodeURIComponent(`Olá, Ritiale! Fiz o teste de perfil comportamental e meu perfil é ${NAMES[p]} (${pr.t}). Quero agendar minha consultoria.`);
+ // mensagem pronta com o resultado completo e dados para o PDF
+ $('rsend').href='https://api.whatsapp.com/send?phone=5531987038199&text='+encodeURIComponent(
+  `Olá, Ritiale! Aqui está o meu resultado do teste DISC.\n\n*Nome:* ${st.form.nome}\n*Perfil predominante:* ${NAMES[p]} (${pr.t})\n*Segundo fator:* ${NAMES[sec]} (${P[sec].t})\n\n${F.map(f=>`${f} · ${NAMES[f]}: ${pct[f]}%`).join('\n')}`);
+ pdf={nome:st.form.nome,data:new Date().toLocaleDateString('pt-BR'),perfil:p,tipo:pr.t,nomePerfil:NAMES[p],desc:$('rdesc').textContent,
+  fatores:F.map(f=>({f,nome:NAMES[f],pct:pct[f]})),fortes:pr.s,atencao:pr.a,imagem:pr.i};
+ self.DiscPDF?.preparar().catch(()=>{}); // deixa pronto para o clique ser imediato
  show('res');
  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.row i').forEach(i=>i.style.width=i.dataset.w+'%'),200));
  send(p,sec,pct);
 }
+
+let pdf=null;
+const inApp=/Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+$('rpdf').addEventListener('click',async()=>{const b=$('rpdf'),m=$('pdfmsg');if(!pdf||b.disabled)return;
+ b.disabled=true;b.textContent='Gerando o PDF…';m.textContent='';
+ try{await DiscPDF.baixar(pdf);
+  m.textContent=inApp?'Se o PDF não baixar, é o navegador do Instagram que bloqueia downloads. Abra o teste no Chrome ou no Safari para baixar.':'PDF gerado. Procure nos seus downloads.'}
+ catch{m.textContent='Não conseguimos gerar o PDF agora. Confira sua internet e toque de novo.'}
+ b.disabled=false;b.textContent='Baixar em PDF'});
 
 function send(p,sec,pct){
  if(st.sent){$('status').textContent=st.sent;return}
